@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Schnitzeljagd</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+p {
+    font-size: 20px;
+}
+
+.box {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
+}
+
+input {
+    width: 90%;
+    padding: 15px;
+    font-size: 18px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 15px;
+    font-size: 18px;
+    width: 95%;
+    border-radius: 12px;
+    border: none;
+    background: #00e5ff;
+    color: black;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#result {
+    font-size: 24px;
+    margin-top: 20px;
+    color: #00ffae;
+    word-break: break-all;
+}
+
+.letter {
+    font-size: 22px;
+    margin-top: 15px;
+    color: #ffe082;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🕵️ Schnitzeljagd</h1>
+<p>Finde alle Buchstaben!</p>
+
+
+<div id="step1" class="box" style="display:block;">
+<p>Rätsel 1:</p>
+<p>Ich habe 4 Beine, aber kann nicht laufen.</p>
+
+<input id="answer1" placeholder="Antwort eingeben">
+<button onclick="check1()">weiter</button>
+
+<p class="letter" id="letter1"></p>
+</div>
+
+
+<div id="step2" class="box">
+<p>Rätsel 2:</p>
+<p>Was wird immer nasser je mehr es trocknet?</p>
+
+<input id="answer2" placeholder="Antwort eingeben">
+<button onclick="check2()">weiter</button>
+
+<p class="letter" id="letter2"></p>
+</div>
+
+
+<div id="step3" class="box">
+<p>Rätsel 3:</p>
+<p>Was hat ein Auge, kann aber nicht sehen?</p>
+
+<input id="answer3" placeholder="Antwort eingeben">
+<button onclick="check3()">weiter</button>
+
+<p class="letter" id="letter3"></p>
+</div>
+
+
+
+<div id="final" class="box">
+<h2>🎉 Ziel erreicht!</h2>
+
+<p>Die Email lautet:</p>
+
+<div id="result">
+Pumaintegral@gmx.at
+</div>
+
+<br>
+
+<a href="mailto:Pumaintegral@gmx.at">
+<button>📧 Email öffnen</button>
+</a>
+
+</div>
+
+
+
+<script>
+
+function check1() {
+let a = document.getElementById("answer1").value.toLowerCase();
+
+if(a.includes("tisch")) {
+
+document.getElementById("letter1").innerHTML = "Buchstabe gefunden: P";
+
+document.getElementById("step2").style.display = "block";
+
+} else {
+
+alert("❌ falsch");
+
+}
+
+}
+
+
+
+function check2() {
+
+let a = document.getElementById("answer2").value.toLowerCase();
+
+if(a.includes("handtuch")) {
+
+document.getElementById("letter2").innerHTML = "Buchstabe gefunden: M";
+
+document.getElementById("step3").style.display = "block";
+
+} else {
+
+alert("❌ falsch");
+
+}
+
+}
+
+
+
+function check3() {
+
+let a = document.getElementById("answer3").value.toLowerCase();
+
+if(a.includes("nadel")) {
+
+document.getElementById("letter3").innerHTML = "Buchstabe gefunden: X";
+
+document.getElementById("final").style.display = "block";
+
+} else {
+
+alert("❌ falsch");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
